@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لمسة — متجر الإكسسوارات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. شريط الخصومات المتحرك -->
+  <div class="promo-bar" role="region" aria-label="عروض وخصومات المتجر">
+    <div class="promo-track" id="promoTrack">
+      <div class="promo-slide">
+        <span>✨ عروض وخصومات على <strong>الإكسسوارات</strong> حتى 25%</span>
+      </div>
+      <div class="promo-slide">
+        <span>🌸 عروض وخصومات على <strong>البرفانات</strong> الثابتة حتى 30%</span>
+      </div>
+      <div class="promo-slide">
+        <span>👜 عروض وخصومات على <strong>الشنط والمحافظ</strong> الجلدية حتى 20%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. اللوجو -->
+  <header class="site-header">
+    <a href="#" class="logo">
+      <span class="logo-mark">◆</span>
+      <span class="logo-text">لمسة للإكسسوارات</span>
+    </a>
+  </header>
+
+  <main class="container">
+
+    <!-- 3. السلايدر الرئيسي -->
+    <section class="slider-section" aria-label="معرض الإكسسوارات">
+      <div class="slider">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80" alt="عقود وأساور ذهبية" />
+            <div class="slide-caption">
+              <h1>تشكيلة الفضة والذهب الجديدة</h1>
+              <p>قطع أنيقة مختارة بعناية لإطلالة يومية ومناسبات مميزة</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=80" alt="أساور وخواتم أنيقة" />
+            <div class="slide-caption">
+              <h2>أساور وخواتم بتفاصيل ناعمة</h2>
+              <p>خامات عالية الجودة مناسبة للهدايا والاستخدام اليومي</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80" alt="إكسسوارات عصرية" />
+            <div class="slide-caption">
+              <h2>بكجات هدايا جاهزة</h2>
+              <p>تغليف أنيق يليق بمن تحب مع إمكانية التوصيل</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-btn prev" id="prevBtn" aria-label="السابق">›</button>
+        <button class="slider-btn next" id="nextBtn" aria-label="التالي">‹</button>
+
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <!-- 4. وسائل الدفع (InstaPay + فودافون كاش) + السوشيال ميديا -->
+    <section class="card-box connect-section">
+      <div class="payments-col">
+        <!-- InstaPay -->
+        <div class="wallet-box">
+          <h2>الدفع السريع عبر InstaPay</h2>
+          <div class="wallet-actions">
+            <span class="wallet-handle" id="ipaHandle">alisayed151993@instapay</span>
+            <button type="button" class="copy-btn" id="copyIpaBtn">نسخ الحساب</button>
+            <a
+              href="https://ipn.eg/S/alisayed151993/instapay/8ZiBP0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brand-btn instapay"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="4" fill="#5B2D90"/>
+                <path d="M7 15V9h2.2c1.3 0 2.1.7 2.1 1.9 0 1.2-.8 2-2.1 2H8.5V15H7zm1.5-3.2h.7c.5 0 .8-.3.8-.9s-.3-.8-.8-.8h-.7v1.7z" fill="#fff"/>
+                <path d="M13 15V9h1.5v6H13z" fill="#F37021"/>
+                <circle cx="17.5" cy="12" r="1.5" fill="#F37021"/>
+              </svg>
+              <span>الدفع عبر InstaPay</span>
+            </a>
+          </div>
+          <small class="copy-feedback" id="copyFeedback"></small>
+        </div>
+
+        <!-- فودافون كاش -->
+        <div class="wallet-box">
+          <h2>الدفع عبر فودافون كاش</h2>
+          <div class="wallet-actions">
+            <span class="wallet-handle" id="vfHandle">01062410066</span>
+            <button type="button" class="copy-btn" id="copyVfBtn">نسخ الرقم</button>
+            <a href="tel:*9*7*01062410066%23" class="brand-btn vodafone">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#E60000"/>
+                <path d="M12.6 6.2c-2.7 0-4.9 2.1-4.9 4.8 0 2.9 2.4 5.9 5.3 6.8-1.5-1.4-2.3-3.1-2.3-4.9 0-2.1 1.5-3.8 3.5-3.8 1.4 0 2.5 1 2.5 2.3 0 1.5-1.2 2.7-2.7 2.7-.6 0-1.1-.2-1.5-.5.3.9 1.1 1.5 2.1 1.5 1.9 0 3.4-1.5 3.4-3.5 0-2.6-2.1-4.9-4.9-4.9z" fill="#fff"/>
+              </svg>
+              <span>الدفع عبر فودافون كاش</span>
+            </a>
+          </div>
+          <div class="wallet-actions uusd-row">
+            <span class="wallet-handle" id="vfCode">*9*7*01062410066#</span>
+            <button type="button" class="copy-btn" id="copyVfCodeBtn">نسخ كود الدفع</button>
+          </div>
+          <small class="copy-feedback" id="copyVfFeedback"></small>
+        </div>
+
+        <p class="cashier-note">
+          يرجى الاحتفاظ بإشعار التحويل وإظهاره للكاشير لتأكيد عملية الدفع.
+        </p>
+      </div>
+
+      <div class="social-box">
+        <h3>تابعنا على السوشيال ميديا</h3>
+        <p>شاهد أحدث القطع والريفيوهات اليومية أولاً بأول</p>
+        <div class="brand-links">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/USERNAME/" target="_blank" rel="noopener noreferrer" class="brand-btn instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f09433"/>
+                  <stop offset="25%" stop-color="#e6683c"/>
+                  <stop offset="50%" stop-color="#dc2743"/>
+                  <stop offset="75%" stop-color="#cc2366"/>
+                  <stop offset="100%" stop-color="#bc1888"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/>
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+              <circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/USERNAME/" target="_blank" rel="noopener noreferrer" class="brand-btn facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#1877F2"/>
+              <path d="M13.3 19v-6.2h2.1l.3-2.4h-2.4V8.9c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.3v1.7H8.6v2.4h2.1V19h2.6z" fill="#fff"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@USERNAME" target="_blank" rel="noopener noreferrer" class="brand-btn tiktok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#010101"/>
+              <path d="M16.2 9.4a3.6 3.6 0 0 1-2.1-.7v4.6a3.9 3.9 0 1 1-3.4-3.9v2a1.9 1.9 0 1 0 1.4 1.9V6h2a3.6 3.6 0 0 0 2.1 2.2v1.2z" fill="#fff"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. لينك جوجل ريفيو باللوجو الأصلي -->
+    <section class="card-box review-section">
+      <h2>آراء عملائنا على Google</h2>
+      <p>جرّبت إكسسواراتنا من قبل؟ يسعدنا جداً تقييمك ومشاركة تجربتك مع الآخرين.</p>
+      <a
+        href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="brand-btn google review-btn-lg"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/>
+          <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z" fill="#34A853"/>
+          <path d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.1C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.5l3.3-2.6z" fill="#FBBC05"/>
+          <path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/>
+        </svg>
+        <span>اكتب تقييمك على Google Review</span>
+      </a>
+    </section>
+
+    <!-- 6. جوجل ماب للمكان -->
+    <section class="card-box map-section">
+      <h2>موقع المحل على الخريطة</h2>
+      <p>زورنا في الفرع وتعرّف على التشكيلة الكاملة على الطبيعة.</p>
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.google.com/maps?q=Cairo,Egypt&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="موقع المحل على خرائط جوجل"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 7. تواصل معنا عبر واتساب في أسفل الصفحة -->
+    <section class="card-box footer-whatsapp">
+      <h2>تواصل معنا عبر واتساب</h2>
+      <p>للاستفسار عن الأسعار أو حجز قطعة تواصل معنا مباشرة.</p>
+      <a
+        href="https://wa.me/201062410066?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="brand-btn whatsapp whatsapp-footer-btn"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#fff"/>
+          <path d="M16.5 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3z" fill="#25D366"/>
+        </svg>
+        <span>تواصل معنا على واتساب</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- زر واتساب صغير ثابت في جنب الصفحة باللوجو الأصلي -->
+  <a
+    href="https://wa.me/201062410066?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%D9%85"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="تواصل عبر واتساب"
+    title="واتساب"
+  >
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path d="M16.5 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3z" fill="#fff"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

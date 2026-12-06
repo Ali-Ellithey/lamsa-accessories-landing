@@ -1,0 +1,447 @@
+:root {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --ink: #1f1a1c;
+  --muted: #6b5e62;
+  --accent: #9f6b43;
+  --accent-dark: #7d502e;
+  --wa: #25D366;
+  --wa-dark: #1da851;
+  --border: #eadfd9;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 1. شريط الخصومات المتحرك */
+.promo-bar {
+  background-color: var(--ink);
+  color: #fff;
+  overflow: hidden;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.promo-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.promo-slide {
+  min-width: 100%;
+  text-align: center;
+  padding-inline: 8px;
+}
+
+.promo-bar strong {
+  color: #f3c69f;
+}
+
+/* 2. اللوجو */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+}
+
+.logo-mark {
+  color: var(--accent);
+  font-size: 1.1em;
+}
+
+/* حاوية الصفحة */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 84px;
+  display: grid;
+  gap: 24px;
+}
+
+/* 3. السلايدر الرئيسي */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #141112;
+  aspect-ratio: 16 / 8;
+  min-height: 260px;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.45s ease;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.78;
+}
+
+.slide-caption {
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 34px;
+  color: #fff;
+  background: rgba(20, 17, 18, 0.68);
+  backdrop-filter: blur(4px);
+  padding: 16px 20px;
+  border-radius: 12px;
+  max-width: 520px;
+}
+
+.slide-caption h1,
+.slide-caption h2 {
+  font-size: clamp(17px, 2.5vw, 22px);
+  margin-bottom: 4px;
+}
+
+.slide-caption p {
+  font-size: clamp(13px, 1.8vw, 15px);
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.slider-btn.prev { right: 14px; }
+.slider-btn.next { left: 14px; }
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #fff;
+  transform: scale(1.15);
+}
+
+/* بطاقات الأقسام */
+.card-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+/* 4. وسائل الدفع والسوشيال ميديا */
+.connect-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.wallet-box + .wallet-box {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.connect-section h2,
+.connect-section h3,
+.review-section h2,
+.map-section h2,
+.footer-whatsapp h2 {
+  margin-bottom: 10px;
+  font-size: clamp(18px, 2.2vw, 21px);
+}
+
+.connect-section p,
+.review-section p,
+.map-section p,
+.footer-whatsapp p {
+  color: var(--muted);
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.wallet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.uusd-row {
+  margin-top: 10px;
+}
+
+.wallet-handle {
+  background: #f6efe9;
+  border: 1px dashed var(--accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  direction: ltr;
+  word-break: break-all;
+}
+
+.copy-btn {
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #efe4dc;
+  color: var(--ink);
+}
+
+.copy-feedback {
+  display: block;
+  margin-top: 8px;
+  color: #15803d;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+.cashier-note {
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdf8f4;
+  border-right: 3px solid var(--accent);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.brand-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+a.brand-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* 5. جوجل ريفيو */
+.review-section {
+  text-align: center;
+}
+
+.review-btn-lg {
+  padding: 12px 20px;
+  font-size: 15px;
+}
+
+/* 6. جوجل ماب */
+.map-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  height: 320px;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 7. واتساب في أسفل الصفحة */
+.footer-whatsapp {
+  text-align: center;
+  background: #f2fbf5;
+  border-color: #bbf7d0;
+}
+
+.whatsapp-footer-btn {
+  background: var(--wa);
+  border-color: var(--wa);
+  color: #fff;
+  padding: 12px 22px;
+}
+
+.whatsapp-footer-btn:hover {
+  background: var(--wa-dark);
+  border-color: var(--wa-dark);
+}
+
+/* زر واتساب صغير ثابت في جنب الصفحة */
+.floating-wa {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #fff;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+  z-index: 999;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-wa:hover {
+  background: var(--wa-dark);
+  transform: scale(1.06);
+}
+
+/* ===================================================
+   تجاوب الموبايل والتابلت
+   =================================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 12px 76px;
+    gap: 16px;
+  }
+
+  .card-box {
+    padding: 18px;
+  }
+
+  .slider {
+    aspect-ratio: 4 / 3;
+    min-height: 240px;
+  }
+
+  .map-wrapper {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-bar {
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+
+  .slider {
+    aspect-ratio: 1 / 1;
+    min-height: 260px;
+  }
+
+  .slide-caption {
+    inset-inline: 12px;
+    bottom: 34px;
+    padding: 12px 14px;
+  }
+
+  .slider-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .slider-btn.prev { right: 8px; }
+  .slider-btn.next { left: 8px; }
+
+  .wallet-actions,
+  .brand-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wallet-handle,
+  .copy-btn,
+  .brand-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .floating-wa {
+    width: 46px;
+    height: 46px;
+    left: 12px;
+    bottom: 12px;
+  }
+}
